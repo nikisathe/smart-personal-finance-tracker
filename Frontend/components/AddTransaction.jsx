@@ -29,7 +29,7 @@ export default function AddTransaction({
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/transactions/add",
+        "https://finance-tracker-backend-fdrs.onrender.com/api/transactions/add",
         {
           userId,
           type: transactionType,

@@ -26,7 +26,7 @@ export default function Goals({ user }) {
   // Fetch goals
   const fetchGoals = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/goals/${user.id}`);
+      const res = await axios.get(`https://finance-tracker-backend-fdrs.onrender.com/api/goals/${user.id}`);
       setGoals(res.data);
     } catch (err) {
       console.error(err);
@@ -42,7 +42,7 @@ export default function Goals({ user }) {
   const handleAddGoal = async () => {
     if (!title || !target || !targetDate) return;
     try {
-      await axios.post("http://localhost:5000/api/goals/add", {
+      await axios.post("https://finance-tracker-backend-fdrs.onrender.com/api/goals/add", {
         userId: user.id,
         title,
         target,
@@ -65,7 +65,7 @@ export default function Goals({ user }) {
   // Delete goal
   const handleDeleteGoal = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/goals/delete/${id}`);
+      await axios.delete(`https://finance-tracker-backend-fdrs.onrender.com/api/goals/delete/${id}`);
       toast.success("Goal deleted");
       fetchGoals();
     } catch (err) {

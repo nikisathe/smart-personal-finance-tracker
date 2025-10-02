@@ -13,7 +13,7 @@ export default function ExpenseReports({ user }) {
 
     try {
       // Category-wise monthly expense
-      const catRes = await axios.get(`http://localhost:5000/api/reports/expense-report/${user.id}`);
+      const catRes = await axios.get(`https://finance-tracker-backend-fdrs.onrender.com/api/reports/expense-report/${user.id}`);
       setCategoryData(catRes.data);
 
       // Daily expense for last 7 days
@@ -27,7 +27,7 @@ export default function ExpenseReports({ user }) {
       }
 
       const dailyPromises = last7.map(date =>
-        axios.get(`http://localhost:5000/api/transactions/${user.id}?date=${date}`)
+        axios.get(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/${user.id}?date=${date}`)
       );
 
       const dailyResults = await Promise.all(dailyPromises);

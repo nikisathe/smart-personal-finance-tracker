@@ -23,7 +23,7 @@ export default function SignUp({ onRedirectLogin }) {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/signup", {
+      const res = await fetch("https://finance-tracker-backend-fdrs.onrender.com/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, password })

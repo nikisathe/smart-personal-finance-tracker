@@ -13,7 +13,7 @@ export default function ManageExpenses({ user }) {
   const fetchTransactions = async () => {
     if (!user) return;
     try {
-      const res = await axios.get(`http://localhost:5000/api/transactions/${user.id}`);
+      const res = await axios.get(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/${user.id}`);
       setTransactions(res.data);
     } catch (err) {
       console.error(err);
@@ -25,7 +25,7 @@ export default function ManageExpenses({ user }) {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/transactions/delete/${id}`);
+      await axios.delete(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/delete/${id}`);
       setTransactions(prev => prev.filter(t => t.id !== id));
       toast.success("Transaction deleted");
     } catch (err) {
@@ -45,7 +45,7 @@ export default function ManageExpenses({ user }) {
   const handleUpdateTransaction = async () => {
     if (!editingTransaction) return;
     try {
-      await axios.put(`http://localhost:5000/api/transactions/edit/${editingTransaction.id}`, {
+      await axios.put(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/edit/${editingTransaction.id}`, {
         amount: editAmount,
         category: editCategory,
         description: editDescription,

@@ -13,7 +13,7 @@ export default function Profile({ user, onUpdateUser }) {
 const handleSave = async () => {
   try {
     const response = await axios.put(
-      `http://localhost:5000/api/auth/update/${user.id}`,
+      `https://finance-tracker-backend-fdrs.onrender.com/api/auth/update/${user.id}`,
       {
         fullName: formName,
         email: formEmail,

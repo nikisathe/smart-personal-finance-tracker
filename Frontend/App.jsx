@@ -30,7 +30,7 @@ export default function App() {
   const fetchTransactions = async () => {
     if (!user) return;
     try {
-      const res = await axios.get(`http://localhost:5000/api/transactions/${user.id}`);
+      const res = await axios.get(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/${user.id}`);
       setTransactions(res.data);
     } catch (err) {
       console.error(err);
@@ -50,7 +50,7 @@ export default function App() {
   // Delete transaction
   const handleDeleteTransaction = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/transactions/delete/${id}`);
+      await axios.delete(`https://finance-tracker-backend-fdrs.onrender.com/api/transactions/delete/${id}`);
       setTransactions(prev => prev.filter(t => t.id !== id));
       toast.success("Transaction deleted successfully");
     } catch (err) {
